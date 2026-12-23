@@ -7,6 +7,7 @@ import Stats from './components/Stats'
 import Home from './components/Home'
 import RegionChart from './components/RegionChart'
 import TopBar from './components/TopBar'
+import Footer from './components/Footer'
 import translations from './i18n/translations'
 import './App.css'
 import './effects.css'
@@ -34,8 +35,13 @@ function App() {
 
       {page === 'home' && (
         <header className="hero">
-          <h1>{t.title}</h1>
-          <p>{t.intro}</p>
+          <div className="hero-inside">
+            <span className="eyebrow">{t.eyebrow}</span>
+            <h1>{t.title}</h1>
+            <p>{t.intro}</p>
+            <a className="hero-button" href="#crops">{t.exploreCrops}</a>
+            <a className="hero-button secondary" href="#history">{t.viewHistory}</a>
+          </div>
         </header>
       )}
 
@@ -43,6 +49,7 @@ function App() {
         {page === 'home' && (
           <>
             <Stats t={t} />
+            <h2 className="section-title">{t.explore}</h2>
             <Home t={t} />
           </>
         )}
@@ -65,7 +72,7 @@ function App() {
         </div>
       </main>
 
-      <footer>{t.footer}</footer>
+      <Footer t={t} />
     </div>
   )
 }

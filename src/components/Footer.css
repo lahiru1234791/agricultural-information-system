@@ -1,0 +1,168 @@
+/* These rules replace the plain footer style in index.css */
+.site-footer {
+  margin-top: 72px;
+  padding: 0 16px;
+  background: radial-gradient(circle at 85% 0%, #1d4d24, #0b2410 60%);
+  text-align: left;
+  color: #d5e3d1;
+}
+
+.footer-columns,
+.footer-bottom {
+  max-width: 1068px;
+  margin: 0 auto;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1.3fr 1.1fr;
+  gap: 40px;
+  padding: 56px 0 40px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.footer-columns h3 {
+  margin: 0 0 14px;
+  color: #c6e85a;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-columns a {
+  color: #e6f0e2;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Section links look like small buttons */
+.footer-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.footer-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+}
+
+/* Official sites look like cards */
+.footer-official {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+
+.footer-official-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(198, 232, 90, 0.18);
+  color: #c6e85a;
+}
+
+.footer-arrow {
+  margin-left: auto;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+}
+
+.footer-bottom button {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+}
+
+/* One column on a phone */
+@media (max-width: 720px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* A light line that runs along the top edge */
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 3px;
+  margin: 0 -16px;
+  background: linear-gradient(90deg, transparent, #c6e85a, transparent) 0 0 / 50% 100% no-repeat;
+  animation: run 4s linear infinite;
+}
+
+@keyframes run {
+  from { background-position: -100% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* Shining text: a bright stripe moves across the letters */
+.shine,
+.footer-columns h3 {
+  background: linear-gradient(100deg, #c6e85a 40%, #ffffff 50%, #c6e85a 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+.footer-columns h3 {
+  width: fit-content;
+}
+
+/* The logo floats gently */
+.footer-brand img {
+  animation: bob 3s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  to { transform: translateY(-6px) rotate(6deg); }
+}
+
+/* Links lift and light up under the mouse */
+.footer-columns a {
+  transition: transform 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.footer-columns a:hover {
+  transform: translateY(-3px);
+  background: #c6e85a;
+  color: #0b2410;
+  box-shadow: 0 8px 20px rgba(198, 232, 90, 0.35);
+}
+
+.footer-columns a:hover .footer-official-icon {
+  background: #0b2410;
+}
