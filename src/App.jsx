@@ -55,10 +55,10 @@ function App() {
           <HistoryChart t={t} language={language} />
         </div>
         <div hidden={page !== 'districts'}>
-          <DistrictChart t={t} />
+          <DistrictChart t={t} language={language} />
         </div>
         <div hidden={page !== 'provinces'}>
-          <ProvinceChart t={t} />
+          <ProvinceChart t={t} language={language} />
         </div>
         <div hidden={page !== 'regions'}>
           <RegionChart t={t} language={language} />

@@ -2,11 +2,17 @@ import { CACHE_HEADERS } from '../cacheHeaders.mjs'
 
 // Paddy cultivation in each district for one year
 const YEAR = 2025
-const API_URL = `https://data.doa.gov.lk/cropix/api/v1/historical-district-crop-cultivations/district-comparison-cultivation-per-year/cropId/1/year/${YEAR}`
+const API_URL = 'https://data.doa.gov.lk/cropix/api/v1/historical-district-crop-cultivations/district-comparison-cultivation-per-year/cropId/'
 
-export default async () => {
+export default async (request, context) => {
+  // /api/districts means paddy (1); /api/districts/3 means crop number 3
+  const cropId = context?.params?.id ?? '1'
+  if (!/^\d+$/.test(cropId)) {
+    return Response.json({ error: 'Unknown crop' }, { status: 400 })
+  }
+
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(`${API_URL}${cropId}/year/${YEAR}`, {
       headers: { Accept: 'application/json' },
     })
     if (!response.ok) {
@@ -15,7 +21,7 @@ export default async () => {
     const data = await response.json()
 
     // Round the numbers and put the biggest Yala district first
-    const districts = data.payloadDto
+    const districts = (data.payloadDto ?? [])
       .map((item) => ({
         district: item.district,
         yala: Math.round(item.yalaTotal ?? 0),
@@ -30,4 +36,4 @@ export default async () => {
   }
 }
 
-export const config = { path: '/api/districts' }
+export const config = { path: ['/api/districts', '/api/districts/:id'] }
