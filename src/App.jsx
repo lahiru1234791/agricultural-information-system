@@ -3,6 +3,7 @@ import CropList from './components/CropList'
 import HistoryChart from './components/HistoryChart'
 import DistrictChart from './components/DistrictChart'
 import ProvinceChart from './components/ProvinceChart'
+import Stats from './components/Stats'
 import translations from './i18n/translations'
 import './App.css'
 import './effects.css'
@@ -39,6 +40,7 @@ function App() {
       </header>
 
       <main>
+        <Stats t={t} />
         <CropList t={t} language={language} />
         <HistoryChart t={t} />
         <DistrictChart t={t} />
