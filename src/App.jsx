@@ -69,7 +69,7 @@ function App() {
           <CropList t={t} language={language} />
         </div>
         <div hidden={page !== 'history'}>
-          <HistoryChart t={t} />
+          <HistoryChart t={t} language={language} />
         </div>
         <div hidden={page !== 'districts'}>
           <DistrictChart t={t} />
