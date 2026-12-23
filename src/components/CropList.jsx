@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react'
 import sampleCrops from '../data/sampleCrops'
 import loadJson from '../data/loadJson'
+import cropNames from '../i18n/cropNames'
+import './CropList.css'
 
-function CropList() {
+// One photo for each category (the files are in public/images)
+const photos = {
+  Paddy: '/images/paddy.jpg',
+  'Field Crops': '/images/field-crops.jpg',
+  Vegetables: '/images/vegetables.jpg',
+  'Root & Tuber Crops': '/images/root-crops.jpg',
+  'Leafy Vegetables': '/images/leafy.jpg',
+  Fruits: '/images/fruits.jpg',
+}
+
+function CropList({ t, language }) {
   const [crops, setCrops] = useState([])
   const [categoryNames, setCategoryNames] = useState([])
   const [status, setStatus] = useState('loading')
@@ -26,43 +38,72 @@ function CropList() {
 
   const categories = ['All', ...categoryNames]
 
+  // The crop name in the chosen language, if we have one
+  const localName = (english) => cropNames[language]?.[english]
+
   const shownCrops = crops.filter(
     (crop) =>
-      crop.description.toLowerCase().includes(search.toLowerCase()) &&
+      `${localName(crop.description) ?? ''} ${crop.description}`
+        .toLowerCase()
+        .includes(search.toLowerCase()) &&
       (category === 'All' || crop.category === category)
   )
 
   return (
     <section>
-      <h2>Crops</h2>
-      {status === 'loading' && <p>Loading crops...</p>}
-      {status === 'live' && <p>Live data: {crops.length} crops</p>}
+      <h2>{t.crops}</h2>
+      {status === 'loading' && <p>{t.cropsLoading}</p>}
+      {status === 'live' && <p>{t.live} {crops.length}</p>}
       {status === 'sample' && (
-        <p><strong>Sample data (not live). Live data could not be loaded.</strong></p>
+        <p><strong>{t.sample}</strong></p>
       )}
 
       <label>
-        Search:{' '}
+        {t.search}:{' '}
         <input value={search} onChange={(e) => setSearch(e.target.value)} />
       </label>{' '}
       <label>
-        Category:{' '}
+        {t.category}:{' '}
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
           {categories.map((name) => (
-            <option key={name}>{name}</option>
+            <option key={name} value={name}>
+              {t.categories[name] ?? name}
+            </option>
           ))}
         </select>
       </label>
 
-      {status !== 'loading' && shownCrops.length === 0 && <p>No crops found.</p>}
+      {status !== 'loading' && shownCrops.length === 0 && <p>{t.none}</p>}
 
       <ul>
-        {shownCrops.map((crop) => (
-          <li key={crop.id}>
-            {crop.description}
-            {crop.scientificName && <> (<em>{crop.scientificName}</em>)</>}, {crop.category}
-          </li>
-        ))}
+        {shownCrops.map((crop) => {
+          const local = localName(crop.description)
+          return (
+            <li key={crop.id} className="crop-card" data-category={crop.category}>
+              {photos[crop.category] && (
+                <img className="crop-photo" src={photos[crop.category]} alt="" loading="lazy" />
+              )}
+
+              {/* 1. Crop name */}
+              <h3>{local ?? crop.description}</h3>
+              {local && <p className="crop-english">{crop.description}</p>}
+
+              {/* 2. Scientific (biological) name */}
+              {crop.scientificName && (
+                <p className="crop-detail">
+                  <span>{t.scientific}</span>
+                  <em>{crop.scientificName}</em>
+                </p>
+              )}
+
+              {/* 3. Category */}
+              <p className="crop-detail">
+                <span>{t.category}</span>
+                <strong className="crop-badge">{t.categories[crop.category] ?? crop.category}</strong>
+              </p>
+            </li>
+          )
+        })}
       </ul>
     </section>
   )

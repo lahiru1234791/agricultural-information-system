@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import loadJson from '../data/loadJson'
 
-function HistoryChart() {
+function HistoryChart({ t }) {
   const [seasons, setSeasons] = useState([])
   const [status, setStatus] = useState('loading')
 
@@ -17,9 +17,9 @@ function HistoryChart() {
 
   return (
     <section>
-      <h2>Paddy history</h2>
-      {status === 'loading' && <p>Loading paddy history...</p>}
-      {status === 'error' && <p>Paddy history could not be loaded. Please try again later.</p>}
+      <h2>{t.history}</h2>
+      {status === 'loading' && <p>{t.historyLoading}</p>}
+      {status === 'error' && <p>{t.historyError}</p>}
       {status === 'live' && (
         <ResponsiveContainer width="100%" height={340}>
           <BarChart data={seasons}>
@@ -28,8 +28,8 @@ function HistoryChart() {
             <YAxis width={80} />
             <Tooltip />
             <Legend />
-            <Bar dataKey="yala" name="Yala" fill="#d97706" />
-            <Bar dataKey="maha" name="Maha" fill="#2f6b2f" />
+            <Bar dataKey="yala" name={t.yala} fill="#d97706" />
+            <Bar dataKey="maha" name={t.maha} fill="#2f6b2f" />
           </BarChart>
         </ResponsiveContainer>
       )}
