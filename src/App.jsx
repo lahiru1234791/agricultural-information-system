@@ -6,6 +6,7 @@ import ProvinceChart from './components/ProvinceChart'
 import Stats from './components/Stats'
 import Home from './components/Home'
 import RegionChart from './components/RegionChart'
+import TopBar from './components/TopBar'
 import translations from './i18n/translations'
 import './App.css'
 import './effects.css'
@@ -29,27 +30,7 @@ function App() {
 
   return (
     <div lang={language}>
-      {/* The bar that stays at the top while you scroll */}
-      <nav className="top-bar">
-        <div className="top-bar-inside">
-          <div className="links">
-            <a href="#home">{t.home}</a>
-            <a href="#crops">{t.crops}</a>
-            <a href="#history">{t.history}</a>
-            <a href="#districts">{t.districts}</a>
-            <a href="#provinces">{t.provinces}</a>
-            <a href="#regions">{t.regions}</a>
-          </div>
-          <label>
-            {t.language}:{' '}
-            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="en">English</option>
-              <option value="si">සිංහල</option>
-              <option value="ta">தமிழ்</option>
-            </select>
-          </label>
-        </div>
-      </nav>
+      <TopBar t={t} page={page} language={language} setLanguage={setLanguage} />
 
       {page === 'home' && (
         <header className="hero">
