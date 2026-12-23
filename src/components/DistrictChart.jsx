@@ -20,7 +20,12 @@ function DistrictChart({ t }) {
       <h2>{t.districts}</h2>
       <p>{t.unit}</p>
       {status === 'loading' && <p>{t.districtsLoading}</p>}
-      {status === 'error' && <p>{t.districtsError}</p>}
+      {status === 'error' && (
+        <div role="alert">
+          <p>{t.districtsError}</p>
+          <button onClick={() => window.location.reload()}>{t.retry}</button>
+        </div>
+      )}
       {status === 'live' && (
         <>
           <p>{t.districtsNote}</p>

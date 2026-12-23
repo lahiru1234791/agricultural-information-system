@@ -42,6 +42,16 @@ section > ul > li {
   padding: 14px;
 }
 
+button {
+  font-size: 1rem;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #2f6b2f;
+  color: white;
+  cursor: pointer;
+}
+
 footer {
   margin-top: 24px;
   text-align: center;

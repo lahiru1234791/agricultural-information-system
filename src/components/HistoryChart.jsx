@@ -20,7 +20,12 @@ function HistoryChart({ t }) {
       <h2>{t.history}</h2>
       <p>{t.unit}</p>
       {status === 'loading' && <p>{t.historyLoading}</p>}
-      {status === 'error' && <p>{t.historyError}</p>}
+      {status === 'error' && (
+        <div role="alert">
+          <p>{t.historyError}</p>
+          <button onClick={() => window.location.reload()}>{t.retry}</button>
+        </div>
+      )}
       {status === 'live' && (
         <ResponsiveContainer width="100%" height={340}>
           <BarChart data={seasons}>

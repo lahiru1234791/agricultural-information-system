@@ -3,6 +3,7 @@ import sampleCrops from '../data/sampleCrops'
 import loadJson from '../data/loadJson'
 import cropNames from '../i18n/cropNames'
 import cropPhotos from '../data/cropPhotos'
+import ErrorPopup from './ErrorPopup'
 import './CropList.css'
 
 // Used when a crop has no photo of its own (files in public/images)
@@ -65,10 +66,14 @@ function CropList({ t, language }) {
   return (
     <section>
       <h2>{t.crops}</h2>
+      {status === 'sample' && <ErrorPopup t={t} />}
       {status === 'loading' && <p>{t.cropsLoading}</p>}
       {status === 'live' && <p>{t.live} {crops.length}</p>}
       {status === 'sample' && (
-        <p><strong>{t.sample}</strong></p>
+        <div role="alert">
+          <p><strong>{t.sample}</strong></p>
+          <button onClick={() => window.location.reload()}>{t.retry}</button>
+        </div>
       )}
 
       <label>
