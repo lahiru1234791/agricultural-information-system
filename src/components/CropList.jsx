@@ -23,6 +23,8 @@ function CropList({ t, language }) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [sort, setSort] = useState('default')
+  const [varieties, setVarieties] = useState({})
+  const [varietiesFailed, setVarietiesFailed] = useState(false)
 
   // Load the data once, when the page opens
   useEffect(() => {
@@ -38,6 +40,17 @@ function CropList({ t, language }) {
         setStatus('sample')
       })
   }, [])
+
+  // Varieties load separately, so the cards do not wait for them
+  useEffect(() => {
+    loadJson('/api/varieties')
+      .then((result) => setVarieties(result.varieties))
+      .catch(() => setVarietiesFailed(true))
+  }, [])
+
+  // A merged card such as "Nelli / Amla" collects the varieties of both names
+  const varietiesOf = (cropName) =>
+    cropName.split(' / ').flatMap((name) => varieties[name.trim().toLowerCase()] ?? [])
 
   const categories = ['All', ...categoryNames]
 
@@ -76,6 +89,8 @@ function CropList({ t, language }) {
         </div>
       )}
 
+      {varietiesFailed && <p role="alert">{t.varietiesError}</p>}
+
       <div className="toolbar">
         <label>
           {t.search}:{' '}
@@ -113,6 +128,7 @@ function CropList({ t, language }) {
             [t.soilPh, crop.soilPh],
             [t.areas, crop.areas],
           ].filter(([, value]) => value)
+          const cropVarieties = varietiesOf(crop.description)
           // Own photo first, then the category photo
           const photo =
             cropPhotos[`${crop.description}|${crop.category}`] ??
@@ -155,6 +171,21 @@ function CropList({ t, language }) {
                 </details>
               )}
               {details.length === 0 && <p className="crop-english">{t.noDetails}</p>}
+
+              {/* 5. Varieties of this crop */}
+              {cropVarieties.length > 0 && (
+                <details className="crop-more">
+                  <summary>{t.varieties} ({cropVarieties.length})</summary>
+                  <ul className="variety-list">
+                    {cropVarieties.map((variety, index) => (
+                      <li key={index}>
+                        <strong>{variety.name}</strong>
+                        {variety.note && <span>{variety.note}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </li>
           )
         })}

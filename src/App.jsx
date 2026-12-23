@@ -10,24 +10,39 @@ function App() {
   const t = translations[language]
 
   return (
-    <main lang={language}>
-      <header className="page-header">
+    <div lang={language}>
+      {/* The bar that stays at the top while you scroll */}
+      <nav className="top-bar">
+        <div className="top-bar-inside">
+          <div className="links">
+            <a href="#crops">{t.crops}</a>
+            <a href="#history">{t.history}</a>
+            <a href="#districts">{t.districts}</a>
+          </div>
+          <label>
+            {t.language}:{' '}
+            <select value={language} onChange={(e) => setLanguage(e.target.value)}>
+              <option value="en">English</option>
+              <option value="si">සිංහල</option>
+              <option value="ta">தமிழ்</option>
+            </select>
+          </label>
+        </div>
+      </nav>
+
+      <header className="hero">
         <h1>{t.title}</h1>
         <p>{t.intro}</p>
-        <label>
-          {t.language}:{' '}
-          <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-            <option value="en">English</option>
-            <option value="si">සිංහල</option>
-            <option value="ta">தமிழ்</option>
-          </select>
-        </label>
       </header>
-      <HistoryChart t={t} />
-      <DistrictChart t={t} />
-      <CropList t={t} language={language} />
+
+      <main>
+        <CropList t={t} language={language} />
+        <HistoryChart t={t} />
+        <DistrictChart t={t} />
+      </main>
+
       <footer>{t.footer}</footer>
-    </main>
+    </div>
   )
 }
 
