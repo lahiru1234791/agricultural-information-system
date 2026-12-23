@@ -1,90 +1,33 @@
-/* Animations that make the page feel lively. CSS only. */
+/* A calm, professional finish: soft movement only */
+body {
+  background: #f7f8f5;
+}
 
-/* 1. A light moves across the main title, and the title glows */
 .hero h1 {
-  background: linear-gradient(100deg, #ffffff 35%, #ffe066 50%, #ffffff 65%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 14px rgba(160, 255, 140, 0.55));
-  animation: shimmer 4s linear infinite;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
 }
 
-@keyframes shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: -50% 0; }
-}
-
-/* 2. The banner picture moves slowly */
-.hero {
-  background-size: cover, 120%;
-  animation: drift 20s ease-in-out infinite alternate;
-}
-
-@keyframes drift {
-  from { background-position: center, 0% 40%; }
-  to { background-position: center, 100% 60%; }
-}
-
-.hero p {
-  animation: glow 3s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-  from { text-shadow: 0 0 4px rgba(255, 255, 255, 0.2); }
-  to { text-shadow: 0 0 16px rgba(190, 255, 170, 0.95); }
-}
-
-/* 3. Sections fade in when the page opens */
 .panel {
-  animation: fade-in 1s ease-out;
+  border: 1px solid #e3e8df;
+  box-shadow: 0 1px 2px rgba(16, 40, 20, 0.05), 0 12px 32px rgba(16, 40, 20, 0.06);
+  animation: fade-in 0.5s ease-out;
 }
 
 @keyframes fade-in {
   from { opacity: 0; }
 }
 
-/* 4. The green line beside each heading changes colour */
 .panel h2 {
-  animation: line-glow 2.5s ease-in-out infinite alternate;
+  padding-left: 0;
+  border-left: 0;
+  letter-spacing: -0.01em;
 }
 
-@keyframes line-glow {
-  from { border-left-color: #2e7d32; }
-  to { border-left-color: #c6e85a; }
-}
-
-/* 5. Cards rise in, then shine and glow under the mouse */
 .crop-card {
-  position: relative;
   overflow: hidden;
-  animation: rise 0.6s ease-out;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-}
-
-.crop-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -80%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none; /* clicks go through the shine */
-}
-
-.crop-card:hover::after {
-  left: 140%;
-  transition: left 0.8s;
-}
-
-.crop-card:hover {
-  box-shadow: 0 0 0 2px var(--accent), 0 12px 28px rgba(0, 0, 0, 0.16);
+  border-top-width: 3px;
 }
 
 .crop-photo {
@@ -92,63 +35,9 @@
 }
 
 .crop-card:hover .crop-photo {
-  transform: scale(1.06);
+  transform: scale(1.04);
 }
 
-/* 6. Menu links and buttons react too */
-.links a,
-button {
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.links a:hover,
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 14px rgba(160, 255, 140, 0.7);
-}
-
-/* 7. Decorated side margins: a soft leaf pattern and floating plants */
-body {
-  background-color: #eef3ea;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%2343a047' fill-opacity='0.13'%3E%3Cpath d='M10 30C10 16 20 10 34 10C34 24 24 30 10 30Z'/%3E%3Cpath d='M50 70C50 56 60 50 74 50C74 64 64 70 50 70Z'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(90deg, #cfe8c4, #eef3ea 18%, #eef3ea 82%, #f8ebc0);
-  background-attachment: fixed;
-}
-
-/* The plants only show when the screen is wide enough to have margins */
-@media (min-width: 1240px) {
-  body::before,
-  body::after {
-    position: fixed;
-    top: 90px;
-    z-index: -1; /* behind the content */
-    width: calc((100% - 1100px) / 2);
-    white-space: pre; /* lets \A start a new line */
-    text-align: center;
-    font-size: 2.6rem;
-    line-height: 2.9;
-    animation: float 5s ease-in-out infinite alternate;
-  }
-
-  body::before {
-    content: '🌾\A 🥕\A 🌿\A 🍅\A 🌱';
-    left: 0;
-  }
-
-  body::after {
-    content: '🥭\A 🌽\A 🍌\A 🍆\A 🥬';
-    right: 0;
-    animation-delay: -2.5s; /* the two sides move at different times */
-  }
-}
-
-@keyframes float {
-  from { transform: translateY(-12px) rotate(-5deg); }
-  to { transform: translateY(16px) rotate(5deg); }
-}
-
-/* Some people turn animations off on their device */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

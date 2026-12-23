@@ -1,14 +1,15 @@
+import Icon from './Icon'
 import './TopBar.css'
 
 // Logo and name, the menu, and the language choice
 function TopBar({ t, page, language, setLanguage }) {
   const links = [
-    ['home', '🏠', t.home],
-    ['crops', '🌱', t.crops],
-    ['history', '📊', t.navHistory],
-    ['districts', '📍', t.navDistricts],
-    ['provinces', '🗺️', t.navProvinces],
-    ['regions', '⛰️', t.navRegions],
+    ['home', t.home],
+    ['crops', t.crops],
+    ['history', t.navHistory],
+    ['districts', t.navDistricts],
+    ['provinces', t.navProvinces],
+    ['regions', t.navRegions],
   ]
 
   return (
@@ -20,7 +21,6 @@ function TopBar({ t, page, language, setLanguage }) {
         </a>
 
         <label className="language">
-          <span aria-hidden="true">🌐</span>
           <select aria-label={t.language} value={language} onChange={(e) => setLanguage(e.target.value)}>
             <option value="en">English</option>
             <option value="si">සිංහල</option>
@@ -29,9 +29,9 @@ function TopBar({ t, page, language, setLanguage }) {
         </label>
 
         <div className="links">
-          {links.map(([name, icon, label]) => (
+          {links.map(([name, label]) => (
             <a key={name} href={`#${name}`} aria-current={page === name ? 'page' : undefined}>
-              <span aria-hidden="true">{icon}</span> {label}
+              <Icon name={name} size={17} /> {label}
             </a>
           ))}
         </div>

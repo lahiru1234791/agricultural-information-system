@@ -2,10 +2,9 @@
   position: sticky; /* stays on screen while scrolling */
   top: 0;
   z-index: 10;
-  background: linear-gradient(90deg, #0f3315, #1b5e20);
-  border-bottom: 3px solid #c6e85a;
-  color: white;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  background: #ffffff;
+  border-bottom: 1px solid #e3e8df;
+  color: #1f2a1c;
 }
 
 /* First line: logo and language. Second line: the menu */
@@ -24,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: white;
+  color: #14401a;
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
@@ -45,23 +44,23 @@
 }
 
 .links a {
-  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
+  border-radius: 8px;
+  color: #45533f;
   font-weight: 600;
-  text-align: center;
   white-space: nowrap;
   text-decoration: none;
 }
 
 .links a:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: #f0f4ed;
 }
 
 /* The page you are on */
 .links a[aria-current='page'] {
-  background: #c6e85a;
-  color: #12340f;
+  background: #1b5e20;
+  color: white;
 }
