@@ -2,6 +2,7 @@ import { useState } from 'react'
 import CropList from './components/CropList'
 import HistoryChart from './components/HistoryChart'
 import DistrictChart from './components/DistrictChart'
+import ProvinceChart from './components/ProvinceChart'
 import translations from './i18n/translations'
 import './App.css'
 import './effects.css'
@@ -19,6 +20,7 @@ function App() {
             <a href="#crops">{t.crops}</a>
             <a href="#history">{t.history}</a>
             <a href="#districts">{t.districts}</a>
+            <a href="#provinces">{t.provinces}</a>
           </div>
           <label>
             {t.language}:{' '}
@@ -40,6 +42,7 @@ function App() {
         <CropList t={t} language={language} />
         <HistoryChart t={t} />
         <DistrictChart t={t} />
+        <ProvinceChart t={t} />
       </main>
 
       <footer>{t.footer}</footer>
