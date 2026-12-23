@@ -1,3 +1,5 @@
+import { CACHE_HEADERS } from '../cacheHeaders.mjs'
+
 const API_URL = 'https://data.doa.gov.lk/cropix/api/v1/crop-details/crops?page=0&size=200'
 
 export default async () => {
@@ -18,7 +20,7 @@ export default async () => {
       category: crop.cropSubCategoryDTO?.cropCategoryDTO?.description ?? 'Other',
     }))
 
-    return Response.json({ crops })
+    return Response.json({ crops }, { headers: CACHE_HEADERS })
   } catch (error) {
     console.error(error)
     return Response.json({ error: 'Could not load crops' }, { status: 502 })

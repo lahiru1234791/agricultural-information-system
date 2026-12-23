@@ -1,3 +1,5 @@
+import { CACHE_HEADERS } from '../cacheHeaders.mjs'
+
 const API_URL = 'https://data.doa.gov.lk/cropix/api/v1/historical/crop-cultivations/cropId/1'
 
 const YALA = ['april', 'may', 'june', 'july', 'august', 'september']
@@ -22,7 +24,7 @@ export default async () => {
       maha: total(record, MAHA),
     }))
 
-    return Response.json({ seasons })
+    return Response.json({ seasons }, { headers: CACHE_HEADERS })
   } catch (error) {
     console.error(error)
     return Response.json({ error: 'Could not load paddy history' }, { status: 502 })
