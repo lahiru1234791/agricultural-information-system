@@ -4,6 +4,7 @@ import HistoryChart from './components/HistoryChart'
 import DistrictChart from './components/DistrictChart'
 import translations from './i18n/translations'
 import './App.css'
+import './effects.css'
 
 function App() {
   const [language, setLanguage] = useState('en')

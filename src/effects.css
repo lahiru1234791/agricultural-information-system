@@ -1,0 +1,117 @@
+/* Animations that make the page feel lively. CSS only. */
+
+/* 1. A light moves across the main title, and the title glows */
+.hero h1 {
+  background: linear-gradient(100deg, #ffffff 35%, #ffe066 50%, #ffffff 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(160, 255, 140, 0.55));
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -50% 0; }
+}
+
+/* 2. The banner picture moves slowly */
+.hero {
+  background-size: cover, 120%;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { background-position: center, 0% 40%; }
+  to { background-position: center, 100% 60%; }
+}
+
+.hero p {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 4px rgba(255, 255, 255, 0.2); }
+  to { text-shadow: 0 0 16px rgba(190, 255, 170, 0.95); }
+}
+
+/* 3. Sections fade in when the page opens */
+.panel {
+  animation: fade-in 1s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* 4. The green line beside each heading changes colour */
+.panel h2 {
+  animation: line-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes line-glow {
+  from { border-left-color: #2e7d32; }
+  to { border-left-color: #c6e85a; }
+}
+
+/* 5. Cards rise in, then shine and glow under the mouse */
+.crop-card {
+  position: relative;
+  overflow: hidden;
+  animation: rise 0.6s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+.crop-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none; /* clicks go through the shine */
+}
+
+.crop-card:hover::after {
+  left: 140%;
+  transition: left 0.8s;
+}
+
+.crop-card:hover {
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.crop-photo {
+  transition: transform 0.4s;
+}
+
+.crop-card:hover .crop-photo {
+  transform: scale(1.06);
+}
+
+/* 6. Menu links and buttons react too */
+.links a,
+button {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.links a:hover,
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 14px rgba(160, 255, 140, 0.7);
+}
+
+/* Some people turn animations off on their device */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
