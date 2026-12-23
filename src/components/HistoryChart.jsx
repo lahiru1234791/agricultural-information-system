@@ -16,7 +16,7 @@ function HistoryChart({ t }) {
   }, [])
 
   return (
-    <section>
+    <section id="history" className="panel">
       <h2>{t.history}</h2>
       <p>{t.unit}</p>
       {status === 'loading' && <p>{t.historyLoading}</p>}

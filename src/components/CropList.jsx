@@ -64,7 +64,7 @@ function CropList({ t, language }) {
   }
 
   return (
-    <section>
+    <section id="crops" className="panel">
       <h2>{t.crops}</h2>
       {status === 'sample' && <ErrorPopup t={t} />}
       {status === 'loading' && <p>{t.cropsLoading}</p>}
@@ -76,28 +76,30 @@ function CropList({ t, language }) {
         </div>
       )}
 
-      <label>
-        {t.search}:{' '}
-        <input value={search} onChange={(e) => setSearch(e.target.value)} />
-      </label>{' '}
-      <label>
-        {t.category}:{' '}
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {categories.map((name) => (
-            <option key={name} value={name}>
-              {t.categories[name] ?? name}
-            </option>
-          ))}
-        </select>
-      </label>{' '}
-      <label>
-        {t.sort}:{' '}
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="default">{t.sortDefault}</option>
-          <option value="az">{t.sortAZ}</option>
-          <option value="za">{t.sortZA}</option>
-        </select>
-      </label>
+      <div className="toolbar">
+        <label>
+          {t.search}:{' '}
+          <input value={search} onChange={(e) => setSearch(e.target.value)} />
+        </label>
+        <label>
+          {t.category}:{' '}
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            {categories.map((name) => (
+              <option key={name} value={name}>
+                {t.categories[name] ?? name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t.sort}:{' '}
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="default">{t.sortDefault}</option>
+            <option value="az">{t.sortAZ}</option>
+            <option value="za">{t.sortZA}</option>
+          </select>
+        </label>
+      </div>
 
       {status !== 'loading' && shownCrops.length === 0 && <p>{t.none}</p>}
 

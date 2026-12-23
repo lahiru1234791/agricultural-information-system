@@ -16,7 +16,7 @@ function DistrictChart({ t }) {
   }, [])
 
   return (
-    <section>
+    <section id="districts" className="panel">
       <h2>{t.districts}</h2>
       <p>{t.unit}</p>
       {status === 'loading' && <p>{t.districtsLoading}</p>}
