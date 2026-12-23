@@ -27,7 +27,7 @@ select {
   border-radius: 6px;
 }
 
-ul {
+section > ul {
   list-style: none;
   padding: 0;
   display: grid;
@@ -35,7 +35,7 @@ ul {
   gap: 12px;
 }
 
-li {
+section > ul > li {
   background: white;
   border: 1px solid #d5e2d1;
   border-radius: 10px;
