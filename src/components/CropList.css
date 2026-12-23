@@ -70,3 +70,14 @@
     transition: none;
   }
 }
+
+/* The "Growing details" part that opens and closes */
+.crop-more {
+  margin-top: 14px;
+}
+
+.crop-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}

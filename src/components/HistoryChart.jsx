@@ -18,6 +18,7 @@ function HistoryChart({ t }) {
   return (
     <section>
       <h2>{t.history}</h2>
+      <p>{t.unit}</p>
       {status === 'loading' && <p>{t.historyLoading}</p>}
       {status === 'error' && <p>{t.historyError}</p>}
       {status === 'live' && (

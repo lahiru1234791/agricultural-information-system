@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import sampleCrops from '../data/sampleCrops'
 import loadJson from '../data/loadJson'
 import cropNames from '../i18n/cropNames'
+import cropPhotos from '../data/cropPhotos'
 import './CropList.css'
 
-// One photo for each category (the files are in public/images)
+// Used when a crop has no photo of its own (files in public/images)
 const photos = {
   Paddy: '/images/paddy.jpg',
   'Field Crops': '/images/field-crops.jpg',
@@ -20,6 +21,7 @@ function CropList({ t, language }) {
   const [status, setStatus] = useState('loading')
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
+  const [sort, setSort] = useState('default')
 
   // Load the data once, when the page opens
   useEffect(() => {
@@ -49,6 +51,17 @@ function CropList({ t, language }) {
       (category === 'All' || crop.category === category)
   )
 
+  // Sort a copy of the list by the name shown on the card
+  if (sort !== 'default') {
+    shownCrops.sort((a, b) => {
+      const first = localName(a.description) ?? a.description
+      const second = localName(b.description) ?? b.description
+      return sort === 'az'
+        ? first.localeCompare(second, language)
+        : second.localeCompare(first, language)
+    })
+  }
+
   return (
     <section>
       <h2>{t.crops}</h2>
@@ -71,6 +84,14 @@ function CropList({ t, language }) {
             </option>
           ))}
         </select>
+      </label>{' '}
+      <label>
+        {t.sort}:{' '}
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="default">{t.sortDefault}</option>
+          <option value="az">{t.sortAZ}</option>
+          <option value="za">{t.sortZA}</option>
+        </select>
       </label>
 
       {status !== 'loading' && shownCrops.length === 0 && <p>{t.none}</p>}
@@ -78,10 +99,22 @@ function CropList({ t, language }) {
       <ul>
         {shownCrops.map((crop) => {
           const local = localName(crop.description)
+          // Only keep the growing details that the API actually has
+          const details = [
+            [t.temperature, crop.temperature],
+            [t.rainfall, crop.rainfall],
+            [t.soilPh, crop.soilPh],
+            [t.areas, crop.areas],
+          ].filter(([, value]) => value)
+          // Own photo first, then the category photo
+          const photo =
+            cropPhotos[`${crop.description}|${crop.category}`] ??
+            cropPhotos[crop.description] ??
+            photos[crop.category]
           return (
             <li key={crop.id} className="crop-card" data-category={crop.category}>
-              {photos[crop.category] && (
-                <img className="crop-photo" src={photos[crop.category]} alt="" loading="lazy" />
+              {photo && (
+                <img className="crop-photo" src={photo} alt="" loading="lazy" />
               )}
 
               {/* 1. Crop name */}
@@ -101,6 +134,20 @@ function CropList({ t, language }) {
                 <span>{t.category}</span>
                 <strong className="crop-badge">{t.categories[crop.category] ?? crop.category}</strong>
               </p>
+
+              {/* 4. Growing details, opened by clicking */}
+              {details.length > 0 && (
+                <details className="crop-more">
+                  <summary>{t.details}</summary>
+                  {details.map(([label, value]) => (
+                    <p key={label} className="crop-detail">
+                      <span>{label}</span>
+                      {value}
+                    </p>
+                  ))}
+                </details>
+              )}
+              {details.length === 0 && <p className="crop-english">{t.noDetails}</p>}
             </li>
           )
         })}
