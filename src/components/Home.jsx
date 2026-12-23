@@ -7,6 +7,7 @@ function Home({ t }) {
     ['history', '📊', t.history, t.historyAbout],
     ['districts', '📍', t.districts, t.districtsAbout],
     ['provinces', '🗺️', t.provinces, t.provincesAbout],
+    ['regions', '⛰️', t.regions, t.regionsAbout],
   ]
 
   return (

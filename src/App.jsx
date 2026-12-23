@@ -5,6 +5,7 @@ import DistrictChart from './components/DistrictChart'
 import ProvinceChart from './components/ProvinceChart'
 import Stats from './components/Stats'
 import Home from './components/Home'
+import RegionChart from './components/RegionChart'
 import translations from './i18n/translations'
 import './App.css'
 import './effects.css'
@@ -23,7 +24,7 @@ function App() {
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
-  const pages = ['crops', 'history', 'districts', 'provinces']
+  const pages = ['crops', 'history', 'districts', 'provinces', 'regions']
   const page = pages.includes(hash.slice(1)) ? hash.slice(1) : 'home'
 
   return (
@@ -37,6 +38,7 @@ function App() {
             <a href="#history">{t.history}</a>
             <a href="#districts">{t.districts}</a>
             <a href="#provinces">{t.provinces}</a>
+            <a href="#regions">{t.regions}</a>
           </div>
           <label>
             {t.language}:{' '}
@@ -76,6 +78,9 @@ function App() {
         </div>
         <div hidden={page !== 'provinces'}>
           <ProvinceChart t={t} />
+        </div>
+        <div hidden={page !== 'regions'}>
+          <RegionChart t={t} language={language} />
         </div>
       </main>
 
