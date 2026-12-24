@@ -1,0 +1,35 @@
+.error-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 18px 20px;
+  border: 1px solid #f0d2b0;
+  border-radius: 14px;
+  background: #fff8ef;
+  color: #1f2a1c;
+}
+
+/* The round mark with "!" in it */
+.error-mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fde7c8;
+  color: #a85a00;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.error-words {
+  flex: 1 1 220px;
+}
+
+.error-words p {
+  margin: 2px 0 0;
+}

@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import loadJson from '../data/loadJson'
 import cropNames from '../i18n/cropNames'
+import ErrorCard from './ErrorCard'
 
 function RegionChart({ t, language }) {
   const [rows, setRows] = useState([])
   const [status, setStatus] = useState('loading')
   const [season, setSeason] = useState('Yala')
+  const [tries, setTries] = useState(0) // goes up when "Try again" is pressed
 
   useEffect(() => {
     loadJson('/api/regions')
@@ -15,7 +17,12 @@ function RegionChart({ t, language }) {
         setStatus('live')
       })
       .catch(() => setStatus('error'))
-  }, [])
+  }, [tries])
+
+  const retry = () => {
+    setStatus('loading')
+    setTries(tries + 1)
+  }
 
   // Only the chosen season, with crop names in the chosen language
   const shown = rows
@@ -39,10 +46,7 @@ function RegionChart({ t, language }) {
       <p>{t.unit}</p>
       {status === 'loading' && <p>{t.regionsLoading}</p>}
       {status === 'error' && (
-        <div role="alert">
-          <p>{t.regionsError}</p>
-          <button onClick={() => window.location.reload()}>{t.retry}</button>
-        </div>
+        <ErrorCard t={t} message={t.regionsError} onRetry={retry} />
       )}
       {status === 'live' && (
         <ResponsiveContainer width="100%" height={shown.length * 48 + 70}>

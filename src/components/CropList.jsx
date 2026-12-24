@@ -3,7 +3,7 @@ import sampleCrops from '../data/sampleCrops'
 import loadJson from '../data/loadJson'
 import cropNames from '../i18n/cropNames'
 import cropPhotos from '../data/cropPhotos'
-import ErrorPopup from './ErrorPopup'
+import ErrorCard from './ErrorCard'
 import './CropList.css'
 
 // Used when a crop has no photo of its own (files in public/images)
@@ -25,6 +25,7 @@ function CropList({ t, language }) {
   const [sort, setSort] = useState('default')
   const [varieties, setVarieties] = useState({})
   const [varietiesFailed, setVarietiesFailed] = useState(false)
+  const [tries, setTries] = useState(0) // goes up when "Try again" is pressed
 
   // Load the data once, when the page opens
   useEffect(() => {
@@ -39,14 +40,20 @@ function CropList({ t, language }) {
         setCategoryNames([...new Set(sampleCrops.map((crop) => crop.category))])
         setStatus('sample')
       })
-  }, [])
+  }, [tries])
 
   // Varieties load separately, so the cards do not wait for them
   useEffect(() => {
     loadJson('/api/varieties')
       .then((result) => setVarieties(result.varieties))
       .catch(() => setVarietiesFailed(true))
-  }, [])
+  }, [tries])
+
+  const retry = () => {
+    setStatus('loading')
+    setVarietiesFailed(false)
+    setTries(tries + 1)
+  }
 
   // A merged card such as "Nelli / Amla" collects the varieties of both names
   const varietiesOf = (cropName) =>
@@ -79,17 +86,18 @@ function CropList({ t, language }) {
   return (
     <section id="crops" className="panel">
       <h2>{t.crops}</h2>
-      {status === 'sample' && <ErrorPopup t={t} />}
       {status === 'loading' && <p>{t.cropsLoading}</p>}
       {status === 'live' && <p>{t.live} {crops.length}</p>}
       {status === 'sample' && (
-        <div role="alert">
+        <>
+          <ErrorCard t={t} message={t.cropsError} onRetry={retry} />
           <p><strong>{t.sample}</strong></p>
-          <button onClick={() => window.location.reload()}>{t.retry}</button>
-        </div>
+        </>
       )}
 
-      {varietiesFailed && <p role="alert">{t.varietiesError}</p>}
+      {varietiesFailed && status === 'live' && (
+        <ErrorCard t={t} message={t.varietiesError} onRetry={retry} />
+      )}
 
       <div className="toolbar">
         <label>

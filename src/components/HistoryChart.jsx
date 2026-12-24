@@ -2,18 +2,20 @@ import { useEffect, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import loadJson from '../data/loadJson'
 import cropNames from '../i18n/cropNames'
+import ErrorCard from './ErrorCard'
 
 function HistoryChart({ t, language }) {
   const [crops, setCrops] = useState([])
   const [cropId, setCropId] = useState('1') // 1 is paddy
   const [answer, setAnswer] = useState({}) // what the API said for one crop
+  const [tries, setTries] = useState(0) // goes up when "Try again" is pressed
 
   // The names for the drop-down list (already loaded by the crop cards)
   useEffect(() => {
     loadJson('/api/crops')
       .then((result) => setCrops(result.crops))
       .catch(() => {}) // paddy still works without the list
-  }, [])
+  }, [tries])
 
   // Ask for one crop's history only when it is chosen
   useEffect(() => {
@@ -21,7 +23,12 @@ function HistoryChart({ t, language }) {
     loadJson(url)
       .then((result) => setAnswer({ cropId, seasons: result.seasons }))
       .catch(() => setAnswer({ cropId, failed: true }))
-  }, [cropId])
+  }, [cropId, tries])
+
+  const retry = () => {
+    setAnswer({}) // shows the loading text again
+    setTries(tries + 1)
+  }
 
   const loading = answer.cropId !== cropId
 
@@ -47,10 +54,7 @@ function HistoryChart({ t, language }) {
       <p>{t.unit}</p>
       {loading && <p>{t.historyLoading}</p>}
       {!loading && answer.failed && (
-        <div role="alert">
-          <p>{t.historyError}</p>
-          <button onClick={() => window.location.reload()}>{t.retry}</button>
-        </div>
+        <ErrorCard t={t} message={t.historyError} onRetry={retry} />
       )}
       {!loading && answer.seasons?.length === 0 && <p>{t.noHistory}</p>}
       {!loading && answer.seasons?.length > 0 && (

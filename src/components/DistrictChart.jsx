@@ -2,23 +2,21 @@ import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import useCropData from '../data/useCropData'
 import CropSelect from './CropSelect'
+import ErrorCard from './ErrorCard'
 
 function DistrictChart({ t, language }) {
   const [cropId, setCropId] = useState('1') // 1 is paddy
-  const { loading, failed, result } = useCropData('/api/districts', cropId)
+  const { loading, failed, result, retry, tries } = useCropData('/api/districts', cropId)
   const rows = result?.districts ?? []
 
   return (
     <section id="districts" className="panel">
       <h2>{t.districts}</h2>
-      <CropSelect t={t} language={language} value={cropId} onChange={setCropId} />
+      <CropSelect key={tries} t={t} language={language} value={cropId} onChange={setCropId} />
       <p>{t.unit}</p>
       {loading && <p>{t.districtsLoading}</p>}
       {!loading && failed && (
-        <div role="alert">
-          <p>{t.districtsError}</p>
-          <button onClick={() => window.location.reload()}>{t.retry}</button>
-        </div>
+        <ErrorCard t={t} message={t.districtsError} onRetry={retry} />
       )}
       {!loading && !failed && rows.length === 0 && <p>{t.noHistory}</p>}
       {!loading && !failed && rows.length > 0 && (
