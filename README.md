@@ -1,37 +1,48 @@
 # Agricultural Information System
 
-A web app that shows crop information from the Department of Agriculture, Sri Lanka.
+A web app that shows crop and paddy information for Sri Lanka, using the Department of Agriculture's API.
 
 **Live site:** https://lahiru-agri-system.netlify.app
 
 **Data source: Department of Agriculture, Sri Lanka**
 
+This is a student project for the Software Architecture and Design module (CA II). It is not an official Department website.
+
 ## What it does
 
-- Lists the crops with their scientific names and categories
-- Searches crops by name and filters them by category
-- Shows a chart of paddy cultivation in the Yala and Maha seasons
-- Works in English, Sinhala and Tamil
-- Shows a loading message, and a clear message if the data cannot be loaded
-- Works on computers and phones
-
-## API endpoints used
-
-Base address: `https://data.doa.gov.lk/cropix`
-
-| Endpoint | Used for |
-|---|---|
-| `/api/v1/crop-details/crops?page=0&size=200` | Crop list |
-| `/api/v1/crop-details/crop-categories` | Category filter |
-| `/api/v1/historical/crop-cultivations/cropId/1` | Paddy history chart |
-
-These public endpoints need no API key.
+- **Crops:** cards with scientific names, categories, growing details (soil, spacing, planting, harvesting and more) and varieties. Search, filter and sort.
+- **Cultivation history:** a chart of the Yala and Maha seasons for any crop that has records.
+- **District and province comparison (2025):** charts for any crop that has records.
+- **Up country and low country (2025):** where 12 vegetables are grown.
+- English, Sinhala and Tamil.
+- Loading messages, friendly error messages and a "Try again" button.
+- Works on computers and phones.
 
 ## How it works
 
-The browser does not call the Department's API directly. It calls my Netlify Functions, and they call the API.
+```
+Browser (React)  ->  Netlify Functions  ->  Department of Agriculture API
+```
 
-**Caching:** the functions send cache headers, so Netlify can reuse an answer for one hour. This avoids repeated requests to the API.
+The browser never calls the Department's API directly. My Netlify Functions call it, keep only the fields the page needs, and send back a smaller answer.
+
+**Caching:** the functions send cache headers, so Netlify can reuse an answer for one hour. The browser also asks for each address only once per visit.
+
+**Errors:** every section shows the same error card. "Try again" reloads the data without reloading the page. If the crop list fails, a few clearly labelled sample crops are shown.
+
+## API endpoints used
+
+Base address: `https://data.doa.gov.lk/cropix/api/v1`. No API key is needed.
+
+| Endpoint | Used for |
+|---|---|
+| `/crop-details/crops?page=0&size=200` | Crop list and growing details |
+| `/crop-details/crop-categories` | Category filter |
+| `/crop-details/crop-varieties/all-crop-varieties` | Varieties |
+| `/historical/crop-cultivations/cropId/{id}` | Cultivation history |
+| `/historical-district-crop-cultivations/district-comparison-cultivation-per-year/cropId/{id}/year/2025` | District comparison |
+| `/historical-district-crop-cultivations/province-crop-summary/{id}` | Province comparison |
+| `/historical-district-crop-cultivations/up-country-low-country-crop-summary/year/2025` | Up country and low country |
 
 ## How to run it
 
@@ -52,11 +63,11 @@ Then open http://localhost:5173
 |---|---|
 | `netlify/functions/` | Gets data from the API |
 | `netlify/cacheHeaders.mjs` | Cache settings |
-| `src/App.jsx` | The page and the language choice |
-| `src/components/` | Crop cards and history chart |
+| `src/App.jsx` | The page, the language and which section is shown |
+| `src/components/` | Menu, home page, crop cards, charts and footer |
 | `src/i18n/` | English, Sinhala and Tamil text |
-| `src/data/` | Data loading and sample data |
-| `public/images/` | Category photos |
+| `src/data/` | Data loading, photo list and sample data |
+| `public/images/` | Photos |
 
 ## Built with
 
@@ -64,7 +75,9 @@ React, Vite, Recharts, Netlify Functions and Netlify.
 
 ## Notes and limitations
 
-- The API gives crop names in English only. The Sinhala and Tamil text was translated with AI help and is not officially verified. Some crop names stay in English.
-- The API does not state the unit for the cultivation figures.
-- If the crop list cannot be loaded, the app shows a few crops that are clearly labelled as sample data.
-- Photos are from [Pexels](https://www.pexels.com) and show the category, not the exact crop.
+- The API gives crop names and details in English. The Sinhala and Tamil text was translated with AI help and is not officially verified.
+- The API does not state the unit for cultivation figures. Hectares is my assumption.
+- Three fruits were listed twice under different names, so each pair is shown once: Nelli / Amla, Laulu / Yellow Sapota, and Sapida (Sapadilla) / Sapota. The last two pairs are my own judgement.
+- The 2025 figures look unusual compared with earlier years. They are shown as the API sends them.
+- Some crops have no growing details or cultivation records.
+- Category photos are from [Pexels](https://www.pexels.com). Individual crop photos were collected from the web and belong to their owners. They are not from the Department.
