@@ -24,6 +24,16 @@ export default async () => {
       rainfall: crop.annualRainfall,
       soilPh: crop.soilPhRange,
       areas: crop.suitableCultivationAreas,
+      family: crop.family,
+      soil: crop.soilCharacteristics,
+      altitude: crop.altitude,
+      landPreparation: crop.landPreparation,
+      seed: crop.seedOrCuttingRequirement,
+      nursery: crop.nurseryManagement,
+      plantingTime: crop.plantingTime,
+      planting: crop.seedingTransplantingPlanting,
+      spacing: crop.spacing,
+      harvesting: crop.harvesting,
     }))
 
     // Some fruits are listed twice under two names, so show each one once

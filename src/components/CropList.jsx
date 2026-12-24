@@ -135,6 +135,16 @@ function CropList({ t, language }) {
             [t.rainfall, crop.rainfall],
             [t.soilPh, crop.soilPh],
             [t.areas, crop.areas],
+            [t.family, crop.family],
+            [t.soil, crop.soil],
+            [t.altitude, crop.altitude],
+            [t.landPreparation, crop.landPreparation],
+            [t.seed, crop.seed],
+            [t.nursery, crop.nursery],
+            [t.plantingTime, crop.plantingTime],
+            [t.planting, crop.planting],
+            [t.spacing, crop.spacing],
+            [t.harvesting, crop.harvesting],
           ].filter(([, value]) => value)
           const cropVarieties = varietiesOf(crop.description)
           // Own photo first, then the category photo
